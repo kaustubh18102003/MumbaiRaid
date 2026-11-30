@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#05060d" />
+    <title>Mumbai Raid</title>
+    <!-- Fonts: a punchy title font, a clean UI font, and Devanagari for the Marathi/Hindi signs.
+         Without internet the game falls back to system fonts. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Teko:wght@500;700&family=Rajdhani:wght@600;700&family=Baloo+2:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #000;
+        overflow: hidden;
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #game {
+        width: 100%;
+        height: 100%;
+      }
+      #rotate {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        background: radial-gradient(circle at 50% 40%, #1b1440, #05060d 70%);
+        color: #ff3ea5;
+        font-family: Teko, Impact, sans-serif;
+        font-size: 34px;
+        letter-spacing: 2px;
+        text-align: center;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 12px;
+        padding: 24px;
+        text-shadow: 0 0 12px #ff3ea5;
+      }
+      #rotate .icon {
+        font-size: 72px;
+        animation: spin 1.6s ease-in-out infinite;
+      }
+      @keyframes spin {
+        0%, 30% { transform: rotate(0deg); }
+        70%, 100% { transform: rotate(90deg); }
+      }
+      @media (orientation: portrait) and (pointer: coarse) {
+        #rotate {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game"></div>
+    <div id="rotate">
+      <div class="icon">📱</div>
+      <div>ROTATE YOUR PHONE TO PLAY MUMBAI RAID</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
